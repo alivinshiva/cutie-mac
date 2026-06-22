@@ -38,6 +38,15 @@ if ! command -v brew &>/dev/null; then
   fi
 fi
 
+# ── Helper: install cask only if not already installed ───────────────────────
+install_cask() {
+  if brew list --cask "$1" &>/dev/null; then
+    echo "   ✓ $1 already installed"
+  else
+    brew install --cask "$1"
+  fi
+}
+
 # ── Install packages ─────────────────────────────────────────────────────────
 echo "==> Installing packages..."
 
@@ -49,23 +58,23 @@ brew install koekeishiya/formulae/skhd
 brew install FelixKratz/formulae/sketchybar
 
 # Terminal
-brew install --cask kitty
+install_cask kitty kitty
 
 # Keyboard
-brew install --cask karabiner-elements
+install_cask karabiner-elements "Karabiner-Elements"
 
 # Launcher
-brew install --cask raycast
+install_cask raycast Raycast
 
 # Fonts
-brew install --cask font-fira-code-nerd-font
+install_cask font-fira-code-nerd-font "Font Fira Code Nerd Font"
 
 # Dev tools
 brew install git neovim ripgrep fd fzf bat eza zoxide
 brew install jq yazi
 
 # Browser
-brew install --cask zen-browser
+install_cask zen-browser "Zen Browser"
 
 echo "   Done."
 
