@@ -34,7 +34,7 @@ Inspired by [Omakub](https://github.com/basecamp/omakub), cutie-mac transforms m
 ## Install
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/alivinshiva/cutie-mac/master/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/alivinshiva/cutie-mac/main/install.sh)"
 ```
 
 Or locally:
