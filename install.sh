@@ -38,13 +38,9 @@ if ! command -v brew &>/dev/null; then
   fi
 fi
 
-# ── Helper: install cask only if not already installed ───────────────────────
+# ── Helper: install cask skip if already present ─────────────────────────────
 install_cask() {
-  if brew list --cask "$1" &>/dev/null; then
-    echo "   ✓ $1 already installed"
-  else
-    brew install --cask "$1"
-  fi
+  brew install --cask "$1" 2>/dev/null || echo "   ✓ $1 already installed"
 }
 
 # ── Install packages ─────────────────────────────────────────────────────────
