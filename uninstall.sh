@@ -60,6 +60,33 @@ brew untap koekeishiya/formulae 2>/dev/null || true
 brew untap FelixKratz/formulae 2>/dev/null || true
 echo "   Done."
 
+# ── Clean caches and leftover files ──────────────────────────────────────────
+echo "==> Cleaning caches and temp files..."
+
+# Brew cache
+brew cleanup --prune=all 2>/dev/null || true
+
+# yabai scripting addition (installed in /Library)
+sudo rm -rf "/Library/Application Support/org.nixos.yabai" 2>/dev/null || true
+
+# LaunchAgents
+rm -f "$HOME/Library/LaunchAgents/com.koekeishiya.yabai.plist" 2>/dev/null || true
+rm -f "$HOME/Library/LaunchAgents/com.koekeishiya.skhd.plist" 2>/dev/null || true
+
+# Sketchybar SbarLua
+rm -rf "$HOME/.local/share/sketchybar" 2>/dev/null || true
+
+# kitty cache
+rm -rf "$HOME/Library/Caches/kitty" 2>/dev/null || true
+
+# karabiner cache
+rm -rf "$HOME/Library/Application Support/Karabiner-Elements" 2>/dev/null || true
+
+# Remove any stray temp dirs from curl install
+rm -rf /tmp/tmp.*cutie* /tmp/cutie-mac 2>/dev/null || true
+
+echo "   Done."
+
 # ── Revert macOS defaults ────────────────────────────────────────────────────
 echo "==> Reverting macOS system preferences..."
 
