@@ -67,12 +67,22 @@ install_cask font-fira-code-nerd-font "Font Fira Code Nerd Font"
 
 # Dev tools
 brew install git neovim ripgrep fd fzf bat eza zoxide
-brew install jq yazi
+brew install jq yazi fastfetch
 
 # Browser
 install_cask zen-browser "Zen Browser"
 
 echo "   Done."
+
+# ── Fastfetch theme prompt ────────────────────────────────────────────────────
+echo ""
+echo "==> Choose your fastfetch theme:"
+echo ""
+echo "  1) Full    — detailed system info with colored sections"
+echo "  2) Compact — minimal, clean, single-line entries"
+echo ""
+read -p "  Select theme [1/2] (default: 1): " FASTFETCH_CHOICE
+FASTFETCH_CHOICE="${FASTFETCH_CHOICE:-1}"
 
 # ── Copy configs ─────────────────────────────────────────────────────────────
 echo "==> Installing configs..."
@@ -96,6 +106,19 @@ chmod +x "$HOME/.config/sketchybar/plugins/"*.sh
 cp "$DOTFILES_DIR/config/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 
 cp "$DOTFILES_DIR/config/karabiner/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
+
+# Fastfetch config
+mkdir -p "$HOME/.config/fastfetch"
+case "$FASTFETCH_CHOICE" in
+  2)
+    cp "$DOTFILES_DIR/config/fastfetch/config-compact.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+    echo "   → fastfetch: compact theme"
+    ;;
+  *)
+    cp "$DOTFILES_DIR/config/fastfetch/config-full.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+    echo "   → fastfetch: full theme"
+    ;;
+esac
 
 # Copy bin scripts
 mkdir -p "$HOME/.local/bin"
