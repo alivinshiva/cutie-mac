@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# ── Switch Catppuccin flavor ─────────────────────────────────────────────────
+
+FLAVOR="${1:-mocha}"
+
+case "$FLAVOR" in
+  mocha|macchiato|frappe|latte) ;;
+  *) echo "Usage: cutie-theme {mocha|macchiato|frappe|latte}"; exit 1 ;;
+esac
+
+echo "==> Switching to Catppuccin $FLAVOR..."
+echo "   Update your config files to use the $FLAVOR palette."
+echo "   See: https://github.com/catppuccin/catppuccin"

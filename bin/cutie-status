@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# ── Check cutie-mac services status ──────────────────────────────────────────
+
+echo "╭─────────────────────────────╮"
+echo "│  cutie-mac service status   │"
+echo "╰─────────────────────────────╯"
+
+check() {
+  if pgrep -x "$1" &>/dev/null; then
+    echo "  ✅ $1: running"
+  else
+    echo "  ⛔ $1: not running"
+  fi
+}
+
+check yabai
+check skhd
+check SketchyBar
+check kitty
+check Karabiner-Elements
+
+echo ""
+echo "Configs:"
+echo "  ~/.config/yabai/yabairc"
+echo "  ~/.config/skhd/skhdrc"
+echo "  ~/.config/sketchybar/sketchybarrc"
+echo "  ~/.config/kitty/kitty.conf"
+echo "  ~/.config/karabiner/karabiner.json"

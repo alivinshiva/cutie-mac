@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# ── Screenshot with timestamp ────────────────────────────────────────────────
+FILENAME="screenshot-$(date +%Y%m%d-%H%M%S).png"
+screencapture -i "$HOME/Desktop/$FILENAME"
+echo "Saved: ~/Desktop/$FILENAME"

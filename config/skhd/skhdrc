@@ -1,0 +1,108 @@
+# ── cutie-mac: skhd config ───────────────────────────────────────────────────
+# Hyper key = Ctrl + Opt + Cmd + Shift
+# We recommend mapping Caps Lock → Hyper in Karabiner
+
+# ── Window Management ────────────────────────────────────────────────────────
+
+# Focus window
+hyper - h : yabai -m window --focus west
+hyper - j : yabai -m window --focus south
+hyper - k : yabai -m window --focus north
+hyper - l : yabai -m window --focus east
+
+# Move window
+shift + hyper - h : yabai -m window --warp west
+shift + hyper - j : yabai -m window --warp south
+shift + hyper - k : yabai -m window --warp north
+shift + hyper - l : yabai -m window --warp east
+
+# Swap window
+ctrl + hyper - h : yabai -m window --swap west
+ctrl + hyper - j : yabai -m window --swap south
+ctrl + hyper - k : yabai -m window --swap north
+ctrl + hyper - l : yabai -m window --swap east
+
+# Resize window
+alt + hyper - h : yabai -m window --resize left:-20:0
+alt + hyper - j : yabai -m window --resize bottom:0:20
+alt + hyper - k : yabai -m window --resize top:0:-20
+alt + hyper - l : yabai -m window --resize right:20:0
+
+# Float / unfloat window
+hyper - space : yabai -m window --toggle float && yabai -m window --grid 10:10:1:1:8:8
+
+# Fullscreen
+hyper - f : yabai -m window --toggle zoom-fullscreen
+
+# Toggle split type
+hyper - t : yabai -m window --toggle split
+
+# ── Space Management ─────────────────────────────────────────────────────────
+
+# Switch spaces
+hyper - 1 : yabai -m space --focus 1
+hyper - 2 : yabai -m space --focus 2
+hyper - 3 : yabai -m space --focus 3
+hyper - 4 : yabai -m space --focus 4
+hyper - 5 : yabai -m space --focus 5
+hyper - 6 : yabai -m space --focus 6
+hyper - 7 : yabai -m space --focus 7
+hyper - 8 : yabai -m space --focus 8
+hyper - 9 : yabai -m space --focus 9
+
+# Move window to space
+shift + hyper - 1 : yabai -m window --space 1
+shift + hyper - 2 : yabai -m window --space 2
+shift + hyper - 3 : yabai -m window --space 3
+shift + hyper - 4 : yabai -m window --space 4
+shift + hyper - 5 : yabai -m window --space 5
+shift + hyper - 6 : yabai -m window --space 6
+shift + hyper - 7 : yabai -m window --space 7
+shift + hyper - 8 : yabai -m window --space 8
+shift + hyper - 9 : yabai -m window --space 9
+
+# Next/previous space
+alt - tab : yabai -m space --focus next
+shift + alt - tab : yabai -m space --focus prev
+
+# Move space left/right
+shift + hyper - comma : yabai -m space --move prev
+shift + hyper - period : yabai -m space --move next
+
+# Create / destroy space
+hyper - n : yabai -m space --create
+ctrl + hyper - w : yabai -m space --destroy
+
+# ── App Launcher ─────────────────────────────────────────────────────────────
+
+hyper - return : open -a "Raycast"
+hyper - p : open -a "Raycast" --args "clipboard"
+
+# ── Terminal ─────────────────────────────────────────────────────────────────
+
+alt - return : open -a "kitty"
+
+# ── Apps ─────────────────────────────────────────────────────────────────────
+
+hyper - b : open -a "Zen Browser"
+hyper - c : open -a "Code"
+hyper - m : open -a "Messages"
+hyper - o : open -a "Obsidian"
+hyper - s : open -a "Slack"
+hyper - v : open -a "Visual Studio Code"
+
+# ── System ───────────────────────────────────────────────────────────────────
+
+hyper - q : osascript -e 'tell app "System Events" to log out'
+
+# Lock screen
+ctrl + hyper - q : /System/Library/CoreServices/Menu\ Extras/User.menu/Contents/Resources/CGSession -suspend
+
+# Screenshot
+hyper - 0 : screencapture -i ~/Desktop/screenshot-$(date +%Y%m%d-%H%M%S).png
+shift + hyper - 0 : screencapture -ic
+
+# Volume
+ctrl + hyper - up : osascript -e "set volume output volume (output volume of (get volume settings) + 10)"
+ctrl + hyper - down : osascript -e "set volume output volume (output volume of (get volume settings) - 10)"
+ctrl + hyper - m : osascript -e "set volume output muted not (output muted of (get volume settings))"

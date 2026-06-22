@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ── cutie-update: pull latest configs from GitHub ───────────────────────────
+
+REPO_DIR="$HOME/.config/cutie-mac"
+
+if [[ ! -d "$REPO_DIR/.git" ]]; then
+  echo "==> Cloning cutie-mac..."
+  git clone --depth=1 https://github.com/alivinshiva/cutie-mac.git "$REPO_DIR"
+else
+  echo "==> Pulling latest cutie-mac..."
+  git -C "$REPO_DIR" pull --ff-only
+fi
+
+# Re-copy configs
+cp "$REPO_DIR/config/yabai/yabairc" "$HOME/.config/yabai/yabairc"
+cp "$REPO_DIR/config/skhd/skhdrc" "$HOME/.config/skhd/skhdrc"
+cp "$REPO_DIR/config/sketchybar/sketchybarrc" "$HOME/.config/sketchybar/sketchybarrc"
+cp "$REPO_DIR/config/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+cp "$REPO_DIR/config/karabiner/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
+
+echo "✅ Configs updated. Restart apps to apply."
